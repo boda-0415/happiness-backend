@@ -1,0 +1,34 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Package build
+build/
+dist/
+*.egg-info/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+
+# Environment variables
+.env
+
+# Windows metadata
+*:Zone.Identifier
+
+# Original dataset
+data/happiness-cantril-ladder.csv
+
+# Generated analysis results
+outputs/
