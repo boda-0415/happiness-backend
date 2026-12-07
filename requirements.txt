@@ -4,19 +4,60 @@
 #
 #    pip-compile --output-file=requirements.txt setup.cfg
 #
+annotated-doc==0.0.7
+    # via fastapi
+annotated-types==0.8.0
+    # via pydantic
+anyio==4.16.0
+    # via
+    #   fastapi
+    #   starlette
 click==8.5.1
+    # via
+    #   happiness_analysis (setup.cfg)
+    #   uvicorn
+fastapi==0.165.2
     # via happiness_analysis (setup.cfg)
+h11==0.16.0
+    # via uvicorn
+idna==3.21
+    # via anyio
 numpy==2.5.5
     # via
     #   happiness_analysis (setup.cfg)
     #   pandas
+opentelemetry-api==1.46.1
+    # via fastapi
 pandas==2.3.3
     # via happiness_analysis (setup.cfg)
+pydantic==2.14.4
+    # via fastapi
+pydantic-core==2.50.5
+    # via pydantic
 python-dateutil==4.0.0
     # via pandas
+python-multipart==0.0.34
+    # via happiness_analysis (setup.cfg)
 pytz==2026.6
     # via pandas
+starlette==1.10.0
+    # via fastapi
+typing-extensions==4.16.0
+    # via
+    #   anyio
+    #   fastapi
+    #   opentelemetry-api
+    #   pydantic
+    #   pydantic-core
+    #   starlette
+    #   typing-inspection
+typing-inspection==0.4.5
+    # via
+    #   fastapi
+    #   pydantic
 tzdata==2026.6
     # via
     #   pandas
     #   python-dateutil
+uvicorn==0.55.0
+    # via happiness_analysis (setup.cfg)

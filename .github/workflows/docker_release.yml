@@ -1,0 +1,86 @@
+
+name: Docker Hub Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install -c requirements.txt ".[test]"
+          python -m pip check
+
+      - name: Run automated tests
+        run: |
+          python -m pytest
+
+      - name: Extract and validate release version
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+
+          PACKAGE_VERSION=$(python -c \
+            "from happiness_analysis import __version__; print(__version__)")
+
+          if [ "$VERSION" != "$PACKAGE_VERSION" ]; then
+            echo "Git tag and package version do not match."
+            exit 1
+          fi
+
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Build Docker image
+        run: |
+          docker build \
+            -t boda0415/happiness-backend:${VERSION} .
+
+      - name: Test Docker image
+        run: |
+          docker run --rm \
+            boda0415/happiness-backend:${VERSION} \
+            --version
+
+          docker run --rm \
+            --entrypoint python \
+            boda0415/happiness-backend:${VERSION} \
+            -m pip check
+
+          docker run --rm \
+            --entrypoint python \
+            boda0415/happiness-backend:${VERSION} \
+            -c "from happiness_analysis.api import app; print(app.title)"
+
+      - name: Login to Docker Hub
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          echo "$DOCKERHUB_TOKEN" | docker login \
+            -u "$DOCKERHUB_USERNAME" --password-stdin
+
+      - name: Push Docker image
+        run: |
+          docker push boda0415/happiness-backend:${VERSION}
+
+      - name: Logout from Docker Hub
+        if: always()
+        run: docker logout
