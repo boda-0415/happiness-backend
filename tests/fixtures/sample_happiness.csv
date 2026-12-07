@@ -1,0 +1,11 @@
+
+Entity,Code,Year,Self-reported life satisfaction
+Country A,AAA,2024,4.0
+Country B,BBB,2024,6.0
+Country C,CCC,2024,8.0
+Country A,AAA,2025,5.0
+Country B,BBB,2025,7.0
+Country C,CCC,2025,9.0
+World,OWID_WRL,2025,6.0
+Country D,DDD,2025,
+Kosovo,OWID_KOS,2025,7.0
